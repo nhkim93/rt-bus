@@ -1,0 +1,25 @@
+﻿{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://rt-bus.kr/schemas/api/error-response.v1.json",
+  "title": "ErrorResponseV1",
+  "type": "object",
+  "required": ["trace_id", "error"],
+  "properties": {
+    "trace_id": { "type": "string", "minLength": 1 },
+    "error": {
+      "type": "object",
+      "required": ["http_status", "code", "message", "retryable"],
+      "properties": {
+        "http_status": { "type": "integer", "minimum": 400, "maximum": 599 },
+        "code": {
+          "type": "string",
+          "enum": ["VALIDATION_ERROR", "UNAUTHORIZED", "FORBIDDEN", "NOT_FOUND", "EXT_TIMEOUT", "EXT_UNAVAILABLE", "INTERNAL_ERROR"]
+        },
+        "message": { "type": "string", "minLength": 1 },
+        "retryable": { "type": "boolean" }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

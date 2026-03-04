@@ -1,0 +1,14 @@
+﻿{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://rt-bus.kr/schemas/api/fare-estimate-response.v1.json",
+  "title": "FareEstimateResponseV1",
+  "type": "object",
+  "required": ["trace_id", "estimated_fare", "currency", "calculated_at"],
+  "properties": {
+    "trace_id": { "type": "string", "minLength": 1 },
+    "estimated_fare": { "type": "integer", "minimum": 0 },
+    "currency": { "type": "string", "enum": ["KRW"] },
+    "calculated_at": { "type": "string", "format": "date-time" }
+  },
+  "additionalProperties": false
+}

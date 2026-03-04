@@ -1,0 +1,26 @@
+﻿{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://rt-bus.kr/schemas/events/integration-failed.v1.json",
+  "title": "IntegrationFailedEventV1",
+  "type": "object",
+  "required": ["event_type", "event_version", "event_id", "occurred_at", "trace_id", "payload"],
+  "properties": {
+    "event_type": { "type": "string", "const": "integration.failed" },
+    "event_version": { "type": "string", "const": "1.0.0" },
+    "event_id": { "type": "string", "minLength": 1 },
+    "occurred_at": { "type": "string", "format": "date-time" },
+    "trace_id": { "type": "string", "minLength": 1 },
+    "payload": {
+      "type": "object",
+      "required": ["target_system", "error_code", "retry_count", "final_status"],
+      "properties": {
+        "target_system": { "type": "string", "enum": ["GOV_API", "MAP_API", "PAYMENT_API", "LEGACY"] },
+        "error_code": { "type": "string" },
+        "retry_count": { "type": "integer", "minimum": 0, "maximum": 10 },
+        "final_status": { "type": "string", "enum": ["RETRIED", "DLQ", "DROPPED"] }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

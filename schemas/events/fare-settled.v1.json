@@ -1,0 +1,26 @@
+﻿{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://rt-bus.kr/schemas/events/fare-settled.v1.json",
+  "title": "FareSettledEventV1",
+  "type": "object",
+  "required": ["event_type", "event_version", "event_id", "occurred_at", "trace_id", "payload"],
+  "properties": {
+    "event_type": { "type": "string", "const": "fare.settled" },
+    "event_version": { "type": "string", "const": "1.0.0" },
+    "event_id": { "type": "string", "minLength": 1 },
+    "occurred_at": { "type": "string", "format": "date-time" },
+    "trace_id": { "type": "string", "minLength": 1 },
+    "payload": {
+      "type": "object",
+      "required": ["settlement_id", "amount", "currency", "status"],
+      "properties": {
+        "settlement_id": { "type": "string" },
+        "amount": { "type": "integer", "minimum": 0 },
+        "currency": { "type": "string", "enum": ["KRW"] },
+        "status": { "type": "string", "enum": ["SUCCESS", "FAILED", "PENDING"] }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

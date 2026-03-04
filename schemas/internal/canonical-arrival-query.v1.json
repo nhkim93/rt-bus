@@ -1,0 +1,41 @@
+﻿{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://rt-bus.kr/schemas/internal/canonical-arrival-query.v1.json",
+  "title": "CanonicalArrivalQueryV1",
+  "type": "object",
+  "required": ["schema_version", "message_type", "trace_id", "request_id", "channel", "payload", "meta"],
+  "properties": {
+    "schema_version": { "type": "string", "const": "1.0.0" },
+    "message_type": { "type": "string", "const": "ArrivalQuery" },
+    "trace_id": { "type": "string", "minLength": 1 },
+    "request_id": { "type": "string", "minLength": 1 },
+    "channel": {
+      "type": "object",
+      "required": ["channel_id"],
+      "properties": {
+        "channel_id": { "type": "string", "enum": ["WEB", "MOBILE", "PARTNER"] },
+        "user_id": { "type": "string" }
+      },
+      "additionalProperties": false
+    },
+    "payload": {
+      "type": "object",
+      "required": ["stop_id"],
+      "properties": {
+        "stop_id": { "type": "string", "minLength": 1 },
+        "route_id": { "type": "string" }
+      },
+      "additionalProperties": false
+    },
+    "meta": {
+      "type": "object",
+      "required": ["requested_at", "timeout_ms"],
+      "properties": {
+        "requested_at": { "type": "string", "format": "date-time" },
+        "timeout_ms": { "type": "integer", "minimum": 100, "maximum": 10000 }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

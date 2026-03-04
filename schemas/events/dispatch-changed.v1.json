@@ -1,0 +1,25 @@
+﻿{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://rt-bus.kr/schemas/events/dispatch-changed.v1.json",
+  "title": "DispatchChangedEventV1",
+  "type": "object",
+  "required": ["event_type", "event_version", "event_id", "occurred_at", "trace_id", "payload"],
+  "properties": {
+    "event_type": { "type": "string", "const": "dispatch.changed" },
+    "event_version": { "type": "string", "const": "1.0.0" },
+    "event_id": { "type": "string", "minLength": 1 },
+    "occurred_at": { "type": "string", "format": "date-time" },
+    "trace_id": { "type": "string", "minLength": 1 },
+    "payload": {
+      "type": "object",
+      "required": ["route_id", "change_type", "effective_at"],
+      "properties": {
+        "route_id": { "type": "string" },
+        "change_type": { "type": "string", "enum": ["HEADWAY_ADJUST", "ROUTE_DETOUR", "TRIP_CANCEL"] },
+        "effective_at": { "type": "string", "format": "date-time" }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

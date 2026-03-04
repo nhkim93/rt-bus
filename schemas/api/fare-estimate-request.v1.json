@@ -1,0 +1,15 @@
+﻿{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://rt-bus.kr/schemas/api/fare-estimate-request.v1.json",
+  "title": "FareEstimateRequestV1",
+  "type": "object",
+  "required": ["trace_id", "card_type", "boarding_stop_id", "alighting_stop_id", "transfer_count"],
+  "properties": {
+    "trace_id": { "type": "string", "minLength": 1 },
+    "card_type": { "type": "string", "enum": ["ADULT", "YOUTH", "CHILD", "SENIOR"] },
+    "boarding_stop_id": { "type": "string", "minLength": 1 },
+    "alighting_stop_id": { "type": "string", "minLength": 1 },
+    "transfer_count": { "type": "integer", "minimum": 0, "maximum": 5 }
+  },
+  "additionalProperties": false
+}

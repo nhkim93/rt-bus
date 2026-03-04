@@ -1,0 +1,36 @@
+name: ci-contract-gate
+
+on:
+  pull_request:
+    branches:
+      - "**"
+  push:
+    branches:
+      - "**"
+
+jobs:
+  contract-gate:
+    name: contract-gate
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Run CI Gate
+        shell: pwsh
+        run: ./scripts/run-ci-gate.ps1 -LogDir ".ci-logs"
+
+      - name: Upload CI Logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ci-gate-logs-${{ github.run_id }}
+          path: .ci-logs
+          if-no-files-found: error
